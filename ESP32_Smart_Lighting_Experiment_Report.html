@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>ESP32 Smart Lighting Experiment Report</title>
+<style>
+  body { font-family: Arial, sans-serif; color: #0f172a; max-width: 920px; margin: 28px auto; line-height: 1.55; padding: 0 20px; }
+  h1 { color: #0369a1; border-bottom: 2px solid #0ea5e9; padding-bottom: 8px; }
+  h2 { color: #0f172a; margin-top: 22px; border-left: 4px solid #0284c7; padding-left: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  th { background: #e0f2fe; }
+  .box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>IoT-Based Smart Lighting System Using ESP32 with Mobile Application Control</h1>
+  <p><strong>Generated:</strong> 12/19/2026, 10:49:29 AM | <strong>Experiment Progress:</strong> 11/15 steps | <strong>Mode:</strong> Demo Simulation</p>
+  <h2>1. Project Title</h2><p>IoT-Based Smart Lighting System Using ESP32 with Mobile Application Control</p>
+  <h2>2. Abstract</h2><p>This engineering laboratory project demonstrates remote and automated multi-room smart lighting powered by an ESP32 microcontroller communicating over 2.4 GHz Wi-Fi with an interactive mobile application interface. Users control four lighting zones (Living Room, Bedroom, Kitchen, Outdoor Area), adjust PWM brightness levels, apply automated schedules, and monitor simulated energy usage in real time.</p>
+  <h2>3. Aim</h2><p>To design and demonstrate an IoT-based smart lighting system that allows users to control multiple lights remotely through a mobile application using ESP32 and Wi-Fi communication.</p>
+  <h2>4. Introduction</h2><p>Conventional electrical lighting wastes significant energy through manual operation and lack of dimming or scheduling. IoT-enabled microcontrollers such as the ESP32 transform lighting fixtures into intelligent, connected nodes controllable from smartphones anywhere.</p>
+  <h2>5. Objectives</h2><ul><li>Interface four low-voltage LED lighting units with ESP32 GPIO 23, 22, 21, and 19 via a 4-channel relay module.</li><li>Establish simulated Wi-Fi connectivity between a mobile application UI and the ESP32.</li><li>Implement ON/OFF, All-Lights, PWM brightness (0–100%), and automated scheduling controls.</li><li>Monitor live system telemetry, logs, and calculated energy estimates.</li></ul>
+  <h2>6. Components Required</h2><p>ESP32 DevKit V1, 4-Channel 5V Opto-Isolated Relay Module, 4× Low-Voltage LED Light Units, 4× 220Ω Resistors, 400-Point Breadboard, Jumper Wires, Regulated 5V/2A DC Power Supply, Smartphone / Web Lab Browser.</p>
+  <h2>7. Hardware Description</h2><p>Dual-core ESP32 SoC @ 240 MHz with 2.4 GHz Wi-Fi, 3.3V GPIO logic, and 16-channel LEDC hardware PWM; opto-isolated 4-channel relay module safely switching low-voltage demonstration LED loads.</p>
+  <h2>8. Software Requirements</h2><p>React 18, Vite, JavaScript, CSS3, Chart.js, Lucide Icons, Arduino IDE / ESP32 Core (esp32_smart_lighting.ino), Node.js Express optional backend bridge.</p>
+  <h2>9. System Architecture & 10. Block Diagram</h2><div class="box">MOBILE APPLICATION → WI-FI (2.4 GHz) → ESP32 DevKit V1 → 4-CH RELAY / PWM DRIVER → 4 SMART LIGHT UNITS (Living, Bedroom, Kitchen, Outdoor)</div>
+  <h2>11. Circuit Connections</h2><div class="box">GPIO 23 → Light 1 (Living Room)<br/>GPIO 22 → Light 2 (Bedroom)<br/>GPIO 21 → Light 3 (Kitchen)<br/>GPIO 19 → Light 4 (Outdoor Area)<br/>VIN/PSU +5V → Relay VCC & +5V Rail | ESP32 GND → Common GND</div>
+  <h2>12. Working Principle</h2><p>Commands dispatched by the mobile app travel as JSON over Wi-Fi (HTTP/MQTT) to the ESP32, which updates relay GPIO states and LEDC PWM duty cycles (0–255) and reports live status telemetry back to the UI.</p>
+  <h2>13. Mobile Application Design</h2><p>Three-tab responsive smartphone preview featuring Rooms (toggle switches + PWM sliders + All ON/OFF), Timer (countdown automation), and Scenes (Morning/Evening/Night/Away presets + schedules).</p>
+  <h2>14. Implementation Procedure</h2><p>Virtual hardware components were wired, ESP32 simulation initialized, Wi-Fi connected to SSID "SmartLab_ESP32_2.4G", mobile preview synchronized, lighting toggles/PWM tested, schedules configured (4 total), and energy metrics recorded.</p>
+  <h2>15. Live Sample Observations</h2>
+  <table><thead><tr><th>Room</th><th>GPIO</th><th>Relay</th><th>State</th><th>Brightness</th><th>Rated</th><th>Est. Power</th><th>Runtime</th></tr></thead><tbody><tr>
+          <td>Living Room</td>
+          <td>GPIO 23</td>
+          <td>CH1</td>
+          <td>OFF</td>
+          <td>0%</td>
+          <td>12W</td>
+          <td>0.0W</td>
+          <td>303s</td>
+        </tr><tr>
+          <td>Bedroom</td>
+          <td>GPIO 22</td>
+          <td>CH2</td>
+          <td>OFF</td>
+          <td>0%</td>
+          <td>9W</td>
+          <td>0.0W</td>
+          <td>132s</td>
+        </tr><tr>
+          <td>Kitchen</td>
+          <td>GPIO 21</td>
+          <td>CH3</td>
+          <td>OFF</td>
+          <td>0%</td>
+          <td>15W</td>
+          <td>0.0W</td>
+          <td>132s</td>
+        </tr><tr>
+          <td>Outdoor Area</td>
+          <td>GPIO 19</td>
+          <td>CH4</td>
+          <td>OFF</td>
+          <td>0%</td>
+          <td>18W</td>
+          <td>0.0W</td>
+          <td>132s</td>
+        </tr></tbody></table>
+  <p><strong>Active Lights:</strong> 0/4 | <strong>Est. Current Power:</strong> 0.0 W | <strong>Session Energy:</strong> 2.1885 Wh | <strong>Tariff:</strong> ₹8/kWh</p>
+  <h2>16. Output Evidence (Recent System Log Excerpt)</h2><div class="box">[10:47:30 AM] [AUTO] Timer completed → ALL set OFF.<br/>[10:47:33 AM] [AUTO] Timer started: All Lights → OFF in 15s.<br/>[10:47:48 AM] [AUTO] All lights switched OFF (GPIO 23, 22, 21, 19).<br/>[10:47:48 AM] [AUTO] Timer completed → ALL set OFF.<br/>[10:47:53 AM] [WIFI] Connecting to SSID "SmartLab_ESP32_2.4G" (simulation; credentials never logged)...<br/>[10:47:54 AM] [WIFI] Wi-Fi connected (simulation). Assigned IP: 192.168.1.45, RSSI: -46 dBm.<br/>[10:47:54 AM] [MOBILE] Mobile application connected (simulation). Real-time sync active.<br/>[10:47:57 AM] [WIFI] Connecting to SSID "SmartLab_ESP32_2.4G" (simulation; credentials never logged)...<br/>[10:47:58 AM] [WIFI] Wi-Fi connected (simulation). Assigned IP: 192.168.1.45, RSSI: -46 dBm.<br/>[10:47:58 AM] [MOBILE] Mobile application connected (simulation). Real-time sync active.</div>
+  <h2>17. Applications</h2><p>Smart homes, offices, classrooms, hospitals, hotels, retail spaces, and automated smart streetlights.</p>
+  <h2>18. Advantages</h2><p>Remote control, reduced energy waste, customizable schedules, low hardware cost, beginner-safe low-voltage lab platform.</p>
+  <h2>19. Limitations</h2><p>Simulation runs without physical Wi-Fi RF interference; electromechanical relays do not natively dim AC mains bulbs without dedicated dimmer drivers.</p>
+  <h2>20. Future Enhancements</h2><p>Add PIR motion sensors, LDR ambient daylight harvesting, voice assistant integration, MQTT over TLS cloud sync, and native Android/iOS companion app.</p>
+  <h2>21. Result</h2><p>The virtual ESP32 Smart Lighting System successfully demonstrated real-time synchronized control across all 4 room circuits, PWM brightness modulation, automated scheduling, Wi-Fi simulation, and energy analytics.</p>
+  <h2>22. Conclusion</h2><p>The project clearly illustrates how ESP32 microcontrollers and mobile applications combine over Wi-Fi to deliver practical, scalable, and energy-conscious IoT smart lighting solutions.</p>
+</body>
+</html>

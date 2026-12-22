@@ -1,0 +1,22 @@
+{
+  "name": "esp32-smart-lighting-virtual-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Virtual IoT Laboratory: IoT-Based Smart Lighting System Using ESP32 with Mobile Application Control",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.3"
+  }
+}
